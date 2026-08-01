@@ -1,0 +1,38 @@
+{
+  "name": "dimai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DimAI — production AI assistant platform powered by local open-source models",
+  "license": "SEE LICENSE IN LICENSE",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @dimai/api\" \"npm run dev -w @dimai/web\"",
+    "dev:api": "npm run dev -w @dimai/api",
+    "dev:web": "npm run dev -w @dimai/web",
+    "build": "npm run build -w @dimai/shared && npm run build -w @dimai/ai-core && npm run build -w @dimai/api && npm run build -w @dimai/web",
+    "build:shared": "npm run build -w @dimai/shared",
+    "build:ai-core": "npm run build -w @dimai/ai-core",
+    "build:api": "npm run build -w @dimai/api",
+    "build:web": "npm run build -w @dimai/web",
+    "lint": "npm run lint -w @dimai/api && npm run lint -w @dimai/web && npm run lint -w @dimai/shared && npm run lint -w @dimai/ai-core",
+    "typecheck": "npm run typecheck -w @dimai/shared && npm run typecheck -w @dimai/ai-core && npm run typecheck -w @dimai/api && npm run typecheck -w @dimai/web",
+    "test": "npm run test -w @dimai/ai-core && npm run test -w @dimai/api",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:seed": "node scripts/seed.mjs",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "health": "node scripts/healthcheck.mjs"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}

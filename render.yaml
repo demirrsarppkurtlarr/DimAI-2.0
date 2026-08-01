@@ -1,0 +1,73 @@
+# DimAI on Render — API + Web
+# Bind to 0.0.0.0:$PORT. Filesystem is ephemeral — use Supabase for persistence.
+
+services:
+  - type: web
+    name: dimai-api
+    runtime: node
+    plan: starter
+    rootDir: .
+    buildCommand: npm install && npm run build -w @dimai/shared && npm run build -w @dimai/ai-core && npm run build -w @dimai/api
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: APP_NAME
+        value: DimAI
+      - key: LLM_PROVIDER
+        value: ollama
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        value: qwen3:8b
+      - key: EMBEDDING_BASE_URL
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: nomic-embed-text
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CUSTOM_RESPONSES_PATH
+        value: ./config/custom-responses/responses.json
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PORT
+        fromService:
+          type: web
+          name: dimai-api
+          property: port
+
+  - type: web
+    name: dimai-web
+    runtime: node
+    plan: starter
+    rootDir: .
+    buildCommand: npm install && npm run build -w @dimai/shared && npm run build -w @dimai/web
+    startCommand: npm run start -w @dimai/web
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_APP_NAME
+        value: DimAI
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: dimai-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: PORT
+        fromService:
+          type: web
+          name: dimai-web
+          property: port

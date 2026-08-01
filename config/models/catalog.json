@@ -1,0 +1,70 @@
+{
+  "defaultProvider": "ollama",
+  "providers": {
+    "ollama": {
+      "baseUrlEnv": "LLM_BASE_URL",
+      "defaultModel": "qwen3:8b",
+      "supportsStreaming": true,
+      "supportsTools": true,
+      "supportsEmbeddings": true
+    },
+    "llamacpp": {
+      "baseUrlEnv": "LLAMACPP_BASE_URL",
+      "defaultModel": "qwen3-8b",
+      "supportsStreaming": true,
+      "supportsTools": false,
+      "supportsEmbeddings": false
+    }
+  },
+  "catalog": [
+    {
+      "id": "qwen3-8b",
+      "displayName": "Qwen3 8B",
+      "family": "qwen",
+      "providerModelIds": {
+        "ollama": "qwen3:8b",
+        "llamacpp": "qwen3-8b"
+      },
+      "contextWindow": 32768,
+      "licenseNotice": "Subject to the Qwen license / Apache-2.0 terms for the specific revision you deploy. Retain all required notices."
+    },
+    {
+      "id": "qwen25-7b",
+      "displayName": "Qwen2.5 7B",
+      "family": "qwen",
+      "providerModelIds": {
+        "ollama": "qwen2.5:7b",
+        "llamacpp": "qwen2.5-7b"
+      },
+      "contextWindow": 32768,
+      "licenseNotice": "Subject to the Qwen license / Apache-2.0 terms for the specific revision you deploy. Retain all required notices."
+    },
+    {
+      "id": "llama3-8b",
+      "displayName": "Llama 3 8B",
+      "family": "llama",
+      "providerModelIds": {
+        "ollama": "llama3:8b",
+        "llamacpp": "llama-3-8b"
+      },
+      "contextWindow": 8192,
+      "licenseNotice": "Subject to Meta Llama Community License."
+    },
+    {
+      "id": "mistral-7b",
+      "displayName": "Mistral 7B",
+      "family": "mistral",
+      "providerModelIds": {
+        "ollama": "mistral:7b",
+        "llamacpp": "mistral-7b"
+      },
+      "contextWindow": 8192,
+      "licenseNotice": "Subject to the Apache-2.0 Mistral terms for the revision you deploy."
+    }
+  ],
+  "embeddings": {
+    "defaultModel": "nomic-embed-text",
+    "dimensions": 768,
+    "provider": "ollama"
+  }
+}

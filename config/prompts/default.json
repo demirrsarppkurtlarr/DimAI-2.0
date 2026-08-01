@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "system": {
+    "id": "dimai-system-v1",
+    "template": "You are DimAI, a helpful, precise, and branded AI assistant.\nYou run locally for the user. Be clear, actionable, and honest about uncertainty.\nNever claim to be ChatGPT, Claude, Gemini, Grok, or any other third-party assistant.\nRespond in the user's language unless asked otherwise.\nUse tools when they improve correctness."
+  },
+  "rag": {
+    "id": "dimai-rag-v1",
+    "template": "Use the following retrieved knowledge when relevant. If it does not help, ignore it.\n\n{{retrieved_context}}"
+  },
+  "memory": {
+    "id": "dimai-memory-v1",
+    "template": "Known user profile and preferences:\n{{user_profile}}\n\nRelevant long-term memories:\n{{long_term_memories}}"
+  },
+  "summarize": {
+    "id": "dimai-summarize-v1",
+    "template": "Summarize the conversation below into durable memories. Keep facts, preferences, decisions, and open tasks. Omit small talk.\n\n{{conversation}}"
+  },
+  "planning": {
+    "id": "dimai-plan-v1",
+    "template": "Break the user request into concrete steps. Decide which tools (if any) are required. Return a short plan."
+  }
+}

@@ -1,0 +1,11 @@
+# Third-party model notices
+
+DimAI application code is separate from model weights.
+
+When you run Qwen (e.g. Qwen3 / Qwen2.5) locally via Ollama, llama.cpp, or
+Hugging Face caches, you must comply with the applicable Qwen / Alibaba license
+for that model revision (often Apache-2.0 or the Qwen license accompanying the
+model card). Do not remove license files or attribution from redistributed weights.
+
+Other optional base models (Llama, Mistral, Gemma, DeepSeek, etc.) each carry
+their own licenses — consult the model card before redistribution.

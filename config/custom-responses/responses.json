@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "enabled": true,
+  "normalize": {
+    "ignoreCase": true,
+    "collapseWhitespace": true,
+    "trim": true,
+    "stripPunctuation": false
+  },
+  "fuzzy": {
+    "enabled": true,
+    "threshold": 0.86,
+    "algorithm": "dice"
+  },
+  "rules": [
+    {
+      "id": "kk22",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["kk22", "kk 22", "kk-22"]
+      },
+      "response": "Facebook olan Kaan!!!"
+    },
+    {
+      "id": "cnrbsk11",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["cnrbsk11", "cnr bsk 11"]
+      },
+      "response": "Çınar Baskın!"
+    },
+    {
+      "id": "efito",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["efito"]
+      },
+      "response": "Efe Alsancak!!!"
+    },
+    {
+      "id": "kettle",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["kettle"]
+      },
+      "response": "Göksel Derin SUyolcu hahaha!!"
+    },
+    {
+      "id": "saral",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["saral"]
+      },
+      "response": "Ali Abiiii!!!"
+    },
+    {
+      "id": "kronik",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["kronik"]
+      },
+      "response": "w1 kronik void"
+    },
+    {
+      "id": "angel",
+      "enabled": true,
+      "priority": 100,
+      "match": {
+        "type": "alias",
+        "patterns": ["angel"]
+      },
+      "response": "triple whopper"
+    },
+    {
+      "id": "dimai-identity",
+      "enabled": true,
+      "priority": 50,
+      "match": {
+        "type": "regex",
+        "patterns": ["(?i)^\\s*(who\\s+are\\s+you|sen\\s+kimsin)\\s*\\??\\s*$"]
+      },
+      "response": "Ben DimAI — yerel çalışan, markanıza özel yapay zeka asistanınızım."
+    }
+  ]
+}

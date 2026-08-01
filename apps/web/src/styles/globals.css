@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg-0: #0b1014;
+  --bg-1: #121a21;
+  --bg-2: #1a2530;
+  --ink: #e8eef4;
+  --muted: #93a4b5;
+  --accent: #3ecfb2;
+  --accent-2: #f0b429;
+  --danger: #ff6b6b;
+  --line: rgba(232, 238, 244, 0.08);
+  --glow: rgba(62, 207, 178, 0.18);
+  --font-display: "Syne", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--glow), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(240, 180, 41, 0.08), transparent 50%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, #0a0f13);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 40%, black);
+  color: white;
+}
+
+.hljs {
+  background: transparent !important;
+}

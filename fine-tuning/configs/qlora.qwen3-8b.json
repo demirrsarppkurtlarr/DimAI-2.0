@@ -1,0 +1,24 @@
+{
+  "name": "dimai-qlora-starter",
+  "method": "qlora",
+  "base_model": "Qwen/Qwen3-8B",
+  "output_dir": "./fine-tuning/outputs/dimai-qlora",
+  "dataset": "./fine-tuning/datasets/processed/train.jsonl",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "train": {
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 2e-4,
+    "logging_steps": 10,
+    "save_steps": 100,
+    "bf16": true,
+    "max_seq_length": 4096
+  },
+  "notes": "Prepare datasets with scripts/prepare_sft_dataset.mjs then train with TRL/Unsloth on your GPU host. Do not upload private datasets to public remotes."
+}
